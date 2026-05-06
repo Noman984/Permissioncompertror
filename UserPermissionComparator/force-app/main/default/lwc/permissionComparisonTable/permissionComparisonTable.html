@@ -1,0 +1,181 @@
+<template>
+    <div class="slds-card">
+        
+        <!-- Filters - OPTIMIZED LAYOUT -->
+        <div class="slds-card__header">
+            <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_small">{category}</span>
+                    </h2>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="filter-bar">
+                        <div class="filter-bar__search">
+                            <lightning-input 
+                                type="search" 
+                                placeholder="Filter by name..." 
+                                value={pendingFilterText}
+                                onchange={handleFilterChange}
+                                class="search-input"
+                            ></lightning-input>
+                        </div>
+                        <div class="filter-bar__actions">
+                            <lightning-button 
+                                label="Apply" 
+                                variant="brand"
+                                onclick={handleApplySearch}
+                                icon-name="utility:search"
+                                class="apply-btn"
+                            ></lightning-button>
+                            <lightning-button-icon 
+                                icon-name="utility:clear" 
+                                variant="border-filled"
+                                alternative-text="Clear search"
+                                title="Clear search"
+                                onclick={handleClearSearch}
+                                class="clear-btn"
+                            ></lightning-button-icon>
+                        </div>
+                    </div>
+                    <template if:true={hasSearchChanged}>
+                        <div class="slds-m-top_xx-small slds-text-align_right">
+                            <lightning-badge label="Press Apply to filter" variant="warning"></lightning-badge>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slds-card__body">
+            
+            <!-- Status Filter Buttons -->
+            <div class="slds-m-bottom_small">
+                <lightning-button-group>
+                    <lightning-button 
+                        label="All" 
+                        onclick={handleShowAll}
+                        variant={showAllVariant}
+                    ></lightning-button>
+                    <lightning-button 
+                        label={userAOnlyLabel} 
+                        onclick={handleShowUserAOnly}
+                        variant={showUserAOnlyVariant}
+                    ></lightning-button>
+                    <lightning-button 
+                        label={userBOnlyLabel} 
+                        onclick={handleShowUserBOnly}
+                        variant={showUserBOnlyVariant}
+                    ></lightning-button>
+                    <lightning-button 
+                        label="Different" 
+                        onclick={handleShowDifferent}
+                        variant={showDifferentVariant}
+                    ></lightning-button>
+                    <lightning-button 
+                        label="Common" 
+                        onclick={handleShowCommon}
+                        variant={showCommonVariant}
+                    ></lightning-button>
+                </lightning-button-group>
+            </div>
+            
+            <!-- Results Count - OPTIMIZED -->
+            <div class="results-count">
+                <lightning-icon icon-name="utility:database" size="x-small"></lightning-icon>
+                <span class="slds-m-left_xx-small">Showing {displayedItems.length} of {items.length} items</span>
+                <template if:true={isFiltered}>
+                    <lightning-badge label="Filtered" class="slds-m-left_x-small"></lightning-badge>
+                </template>
+            </div>
+            
+            <!-- Comparison Table -->
+            <template if:true={hasItems}>
+                <div class="table-container">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Permission Name">Permission Name</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="User A Value">{userAName}</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="User B Value">{userBName}</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Status">Status</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={paginatedItems} for:item="item">
+                                <tr key={item.name} class="comparison-row">
+                                    <td data-label="Permission Name">
+                                        <div class="slds-truncate" title={item.name}>
+                                            <strong>{item.name}</strong>
+                                        </div>
+                                    </td>
+                                    <td data-label={userAName} class={item.userAValueClass}>
+                                        <div class="slds-truncate" title={item.userAValue}>
+                                            {item.userAValue}
+                                        </div>
+                                    </td>
+                                    <td data-label={userBName} class={item.userBValueClass}>
+                                        <div class="slds-truncate" title={item.userBValue}>
+                                            {item.userBValue}
+                                        </div>
+                                    </td>
+                                    <td data-label="Status">
+                                        <span class={item.statusClass}>{item.status}</span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <template if:true={showPagination}>
+                    <div class="slds-m-top_medium">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <div class="slds-col slds-size_1-of-2">
+                                <p class="slds-text-body_small">
+                                    Page {currentPage} of {totalPages}
+                                </p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                <lightning-button-group>
+                                    <lightning-button 
+                                        label="Previous" 
+                                        icon-name="utility:chevronleft"
+                                        onclick={handlePreviousPage}
+                                        disabled={isFirstPage}
+                                    ></lightning-button>
+                                    <lightning-button 
+                                        label="Next" 
+                                        icon-name="utility:chevronright"
+                                        icon-position="right"
+                                        onclick={handleNextPage}
+                                        disabled={isLastPage}
+                                    ></lightning-button>
+                                </lightning-button-group>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                
+            </template>
+            
+            <!-- Empty State -->
+            <template if:false={hasItems}>
+                <div class="empty-state">
+                    <lightning-icon icon-name="utility:info" size="large"></lightning-icon>
+                    <p class="slds-m-top_small">No items to display</p>
+                </div>
+            </template>
+            
+        </div>
+    </div>
+</template>

@@ -1,0 +1,384 @@
+/* ===============================
+   USER PERMISSION COMPARATOR STYLES
+   =============================== */
+
+/* ===============================
+   COMPONENT  - Ensure dropdowns are visible
+   =============================== */
+
+lightning-card {
+    overflow: visible;
+}
+
+.slds-form-element {
+    position: relative;
+}
+
+.user-lookup-container {
+    position: relative;
+    overflow: visible;
+}
+
+/* Ensure grid columns don't clip dropdowns */
+.slds-col {
+    overflow: visible;
+}
+
+/* ===============================
+   USER DETAILS GRID
+   =============================== */
+
+.user-details-grid {
+    display: grid;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.detail-section {
+    border: var(--slds-g-border-width-thin, 1px) solid var(--slds-g-color-border-base-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    background-color: var(--slds-g-color-surface-2, #f3f3f3);
+}
+
+.section-header {
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    text-transform: uppercase;
+    color: var(--slds-g-color-text-label-1, #181818);
+    margin-bottom: var(--slds-g-spacing-2, 0.5rem);
+    padding-bottom: var(--slds-g-spacing-1, 0.25rem);
+    border-bottom: var(--slds-g-border-width-thick, 2px) solid var(--slds-g-color-border-base-1, #c9c9c9);
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    padding: var(--slds-g-spacing-2, 0.5rem) 0;
+    border-bottom: var(--slds-g-border-width-thin, 1px) solid var(--slds-g-color-border-base-1, #c9c9c9);
+    align-items: center;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: var(--slds-g-font-weight-6, 600);
+    color: var(--slds-g-color-text-label-1, #181818);
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+}
+
+.detail-value {
+    padding: var(--slds-g-spacing-1, 0.25rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    background-color: var(--slds-g-color-surface-1, #ffffff);
+    border: var(--slds-g-border-width-thin, 1px) solid var(--slds-g-color-border-base-1, #c9c9c9);
+}
+
+.detail-value.user-a {
+    border-left: var(--slds-g-border-width-thick, 3px) solid var(--slds-g-color-success-base-3, #10b981);
+}
+
+.detail-value.user-b {
+    border-left: var(--slds-g-border-width-thick, 3px) solid var(--slds-g-color-brand-base-3, #3b82f6);
+}
+
+/* ===============================
+   FIELD COMPARISON CLASSES
+   =============================== */
+
+.detail-value-match {
+    padding: var(--slds-g-spacing-1, 0.25rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    background-color: var(--slds-g-color-success-container-1, #2e844a) !important;
+    border: var(--slds-g-border-width-thick, 2px) solid var(--slds-g-color-success-base-3, #10b981);
+    color: var(--slds-g-color-success-base-1, #155724);
+    font-weight: var(--slds-g-font-weight-6, 600);
+}
+
+.detail-value-different {
+    padding: var(--slds-g-spacing-1, 0.25rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    background-color: var(--slds-g-color-error-container-1, #ba0517) !important;
+    border: var(--slds-g-border-width-thick, 2px) solid var(--slds-g-color-error-base-3, #dc3545);
+    color: var(--slds-g-color-error-base-1, #721c24);
+    font-weight: var(--slds-g-font-weight-6, 600);
+}
+
+.detail-value-neutral {
+    padding: var(--slds-g-spacing-1, 0.25rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    background-color: var(--slds-g-color-surface-3, #e5e5e5);
+    border: var(--slds-g-border-width-thin, 1px) solid var(--slds-g-color-border-base-1, #c9c9c9);
+    color: var(--slds-g-color-text-body-1, #181818);
+}
+
+/* ===============================
+   RESPONSIVE LAYOUT FOR USER DETAILS
+   =============================== */
+
+@media (max-width: 768px) {
+    .detail-row {
+        grid-template-columns: 1fr;
+        gap: var(--slds-g-spacing-1, 0.25rem);
+    }
+
+    .detail-label {
+        font-weight: var(--slds-g-font-weight-7, 700);
+        padding-bottom: var(--slds-g-spacing-1, 0.25rem);
+    }
+}
+
+/* ===============================
+   SUMMARY CARDS
+   =============================== */
+
+.summary-card {
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    text-align: center;
+    box-shadow: var(--slds-g-shadow-2, 0px 2px 3px 0px rgba(0, 0, 0, 0.27));
+    transition: transform var(--slds-g-duration-immediate, 0.1s), box-shadow var(--slds-g-duration-immediate, 0.1s);
+}
+
+.clickable-card {
+    cursor: pointer;
+}
+
+.clickable-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--slds-g-shadow-4, 0px 2px 5px 0px rgba(0, 0, 0, 0.27));
+}
+
+.clickable-card:active {
+    transform: translateY(-2px);
+}
+
+.clickable-card[data-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.summary-card lightning-spinner {
+    margin: 0 auto;
+}
+
+.user-a-card {
+    background: linear-gradient(135deg, var(--slds-g-color-success-base-3, #10b981) 0%, var(--slds-g-color-success-base-2, #34d399) 100%);
+    color: var(--slds-g-color-surface-1, #ffffff);
+}
+
+.user-b-card {
+    background: linear-gradient(135deg, var(--slds-g-color-brand-base-3, #3b82f6) 0%, var(--slds-g-color-brand-base-2, #60a5fa) 100%);
+    color: var(--slds-g-color-surface-1, #ffffff);
+}
+
+.common-card {
+    background: linear-gradient(135deg, var(--slds-g-color-text-brand-1, #8b5cf6) 0%, var(--slds-g-color-text-brand-2, #a78bfa) 100%);
+    color: var(--slds-g-color-surface-1, #ffffff);
+}
+
+.different-card {
+    background: linear-gradient(135deg, var(--slds-g-color-warning-base-2, #f59e0b) 0%, var(--slds-g-color-warning-base-1, #fbbf24) 100%);
+    color: var(--slds-g-color-surface-1, #ffffff);
+}
+
+/* ===============================
+   USER SELECTION DROPDOWNS
+   =============================== */
+
+.slds-form-element {
+    position: relative;
+}
+
+.search-dropdown {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    box-shadow: var(--slds-g-shadow-4, 0px 2px 5px 0px rgba(0, 0, 0, 0.27));
+    z-index: 10000 !important;
+}
+
+.slds-listbox__option:hover {
+    background-color: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+/* ===============================
+   SELECTED USER BOX
+   =============================== */
+
+.slds-theme_shade {
+    background-color: var(--slds-g-color-surface-container-2, #f3f3f3);
+    border-left: var(--slds-g-border-width-thick, 3px) solid var(--slds-g-color-brand-base-2, #0070d2);
+}
+
+/* ===============================
+   RESPONSIVE ADJUSTMENTS
+   =============================== */
+
+@media (max-width: 768px) {
+    .summary-card {
+        margin-bottom: var(--slds-g-spacing-1, 0.25rem);
+    }
+}
+
+/* ===============================
+   TAB CONTENT PADDING
+   =============================== */
+
+.slds-tabs_default__content {
+    padding: var(--slds-g-spacing-3, 0.75rem);
+}
+
+/* ===============================
+   LOADING STATE
+   =============================== */
+
+.slds-spinner_container {
+    position: relative;
+    min-height: 200px;
+}
+
+/* ===============================
+   EMPTY STATE
+   =============================== */
+
+.empty-state {
+    text-align: center;
+    padding: var(--slds-g-spacing-8, 3rem) var(--slds-g-spacing-3, 0.75rem);
+    color: var(--slds-g-color-text-body-1, #706e6b);
+}
+
+/* ===============================
+   COMPARISON TABLE STYLES (FOR CHILD COMPONENT)
+   =============================== */
+
+.comparison-row {
+    transition: background-color var(--slds-g-duration-immediate, 0.1s);
+}
+
+.comparison-row:hover {
+    background-color: var(--slds-g-color-surface-3, #f8f9fa);
+}
+
+/* ===============================
+   STATUS BADGES
+   =============================== */
+
+.status-a-only {
+    background-color: var(--slds-g-color-success-container-1, #2e844a);
+    color: var(--slds-g-color-success-base-1, #155724);
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-2, 0.625rem);
+    font-weight: var(--slds-g-font-weight-6, 600);
+}
+
+.status-b-only {
+    background-color: var(--slds-g-color-brand-container-1, #084298);
+    color: var(--slds-g-color-brand-base-1, #0c63e4);
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-2, 0.625rem);
+    font-weight: var(--slds-g-font-weight-6, 600);
+}
+
+.status-common {
+    background-color: var(--slds-g-color-neutral-container-1, #383d41);
+    color: var(--slds-g-color-neutral-base-1, #ffffff);
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-2, 0.625rem);
+    font-weight: var(--slds-g-font-weight-6, 600);
+}
+
+.status-different {
+    background-color: var(--slds-g-color-warning-container-1, #dd7a01);
+    color: var(--slds-g-color-warning-base-1, #856404);
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+    font-size: var(--slds-g-font-scale-neg-2, 0.625rem);
+    font-weight: var(--slds-g-font-weight-6, 600);
+}
+
+/* ===============================
+   SCROLLABLE TAB CONTENT
+   =============================== */
+
+.tab-content-scroll {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* Custom scrollbar for webkit browsers */
+.tab-content-scroll::-webkit-scrollbar {
+    width: var(--slds-g-sizing-3, 0.5rem);
+}
+
+.tab-content-scroll::-webkit-scrollbar-track {
+    background: var(--slds-g-color-surface-2, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+}
+
+.tab-content-scroll::-webkit-scrollbar-thumb {
+    background: var(--slds-g-color-neutral-base-4, #888);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem);
+}
+
+.tab-content-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--slds-g-color-neutral-base-3, #555);
+}
+
+/* ===============================
+   FEATURE PERMISSIONS CHECKBOX COLOR CODING
+   =============================== */
+
+.detail-row lightning-input {
+    pointer-events: none;
+}
+
+/* Override checkbox container colors for Feature Permissions */
+.detail-value-match lightning-input,
+.detail-value-different lightning-input {
+    /* Ensure checkbox inherits parent background */
+    --slds-c-checkbox-color-background: inherit;
+}
+
+/* Additional styling for checkbox wrappers in colored containers */
+.detail-row > div[class*="detail-value"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--slds-g-sizing-10, 3rem);
+}
+
+/* ===============================
+   PERMISSION SET BADGE WRAPPING
+   =============================== */
+
+.detail-value-match,
+.detail-value-different,
+.detail-value-neutral {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--slds-g-spacing-1, 0.25rem);
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+/* Ensure badges within permission set cells wrap properly */
+.detail-value-match lightning-badge,
+.detail-value-different lightning-badge,
+.detail-value-neutral lightning-badge {
+    flex-shrink: 0;
+}

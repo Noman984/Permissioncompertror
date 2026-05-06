@@ -1,0 +1,230 @@
+/* Table Container - PERFORMANCE OPTIMIZED */
+.table-container {
+    overflow-x: auto;
+    max-height: 600px;
+    overflow-y: auto;
+    /* Hardware acceleration for smooth scrolling */
+    will-change: scroll-position;
+    transform: translateZ(0);
+}
+
+/* Table Styles */
+.slds-table {
+    font-size: 0.875rem;
+}
+
+.slds-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f3f2f2;
+    z-index: 1;
+    font-weight: 700;
+}
+
+/* Row Hover Effect - PERFORMANCE OPTIMIZED */
+/* Removed transition for better performance when comparing users */
+.comparison-row {
+    /* Hardware acceleration */
+    will-change: background-color;
+    transform: translateZ(0);
+}
+
+.comparison-row:hover {
+    background-color: #f8f9fa !important;
+}
+
+/* Value Cell Color Coding - OPTIMIZED */
+/* .value-cell class removed - no styles needed, performance improved */
+
+.value-match {
+    background-color: #d4edda !important;
+    color: #155724;
+    font-weight: 600;
+}
+
+.value-different {
+    background-color: #f8d7da !important;
+    color: #721c24;
+    font-weight: 600;
+}
+
+/* Status Badge Styles */
+.status-a-only {
+    display: inline-block;
+    background-color: #d4edda;
+    color: #155724;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-b-only {
+    display: inline-block;
+    background-color: #cfe2ff;
+    color: #084298;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-common {
+    display: inline-block;
+    background-color: #e2e3e5;
+    color: #383d41;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-different {
+    display: inline-block;
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #706e6b;
+}
+
+.empty-state lightning-icon {
+    opacity: 0.5;
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    .slds-table td,
+    .slds-table th {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Custom Scrollbar */
+.table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Filter Section - OPTIMIZED LAYOUT */
+.slds-card__header {
+    padding: 1rem;
+    border-bottom: 1px solid #dddbda;
+}
+
+.slds-card__body {
+    padding: 1rem;
+}
+
+/* Filter Bar - FIXED ALIGNMENT */
+.filter-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.filter-bar__search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-bar__actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding-bottom: 2px;
+}
+
+.filter-bar__actions .apply-btn,
+.filter-bar__actions .clear-btn {
+    white-space: nowrap;
+}
+
+/* Ensure buttons align with input field */
+.filter-bar__actions lightning-button,
+.filter-bar__actions lightning-button-icon {
+    height: 2.25rem;
+}
+
+/* Results Count */
+.results-count {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: #706e6b;
+}
+
+/* Button Group Styling - PERFORMANCE OPTIMIZED */
+lightning-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+/* PERFORMANCE: Hardware acceleration for buttons */
+lightning-button,
+lightning-button-icon {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-bar__search {
+        width: 100%;
+    }
+    
+    .filter-bar__actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 640px) {
+    lightning-button-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    lightning-button-group lightning-button {
+        width: 100%;
+    }
+}
